@@ -1,5 +1,4 @@
-# Build the Hexo site and publish it to GitHub Pages.
-# Source: https://hexo.io/docs/github-pages
+# Publish the static profile page to GitHub Pages.
 name: Pages
 
 on:
@@ -22,23 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Use Node.js 26
-        uses: actions/setup-node@v4
-        with:
-          node-version: "26"
-          cache: npm
-      - name: Install dependencies
-        run: npm ci
-      - name: Build
-        run: npm run build
+      - name: Collect site files
+        run: |
+          mkdir -p _site/fonts
+          cp index.html styles.css .nojekyll _site/
+          cp -r fonts/. _site/fonts/
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ./_site
 
   deploy:
     needs: build
